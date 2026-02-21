@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-pink: #f472b6;
+  --color-brand-dark: #db2777;
+  --color-brand-light: #fdf2f8;
+  --shadow-luxury: 0 20px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+/* Base del Documento */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Marca de agua lineal minimalista */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23f472b6' stroke-width='0.4' opacity='0.08'%3E%3Cpath d='M50 50c-8-4-20-15-20-25s10-10 20-2c10-8 20-8 20 2s-12 21-20 25z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: top 180px right 5%;
+  background-size: 80px;
+  background-attachment: fixed;
+}
+
+/* Utilidades de Diseño */
+@utility glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animaciones de Entrada */
+.animate-reveal {
+  opacity: 0;
+  animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes reveal {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Botón Flotante Profesional */
+.cta-floating {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  background: #111827;
+  color: #ffffff;
+  padding: 0.85rem 1.5rem;
+  border-radius: 1rem;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cta-floating:hover {
+  background: #db2777;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px -10px rgba(219, 39, 119, 0.4);
+}
+
+.cta-floating:active {
+  transform: scale(0.95);
+}
+
+/* Optimizaciones para Pantallas Táctiles */
+@media (max-width: 768px) {
+  .cta-floating {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.75rem 1.25rem;
+  }
+}

@@ -1,0 +1,40 @@
+name: Despliegue de Catalogo Nafayzha
+
+on:
+  push:
+    branches: ["main"] # Se activa al subir cambios a la rama principal
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout de repositorio
+        uses: actions/checkout@v4
+
+      - name: Configuracion de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Instalacion de dependencias
+        run: npm install
+
+      - name: Compilacion del proyecto (Build)
+        run: npm run build
+
+      - name: Configuracion de GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Subida de artefactos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist' # Carpeta de salida de Vite
+
+      - name: Despliegue final
+        uses: actions/deploy-pages@v4
